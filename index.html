@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IPST</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <nav class="tabs" role="tablist" aria-label="Main navigation">
+      <button class="tab-btn active" role="tab" aria-selected="true" data-tab="home">Home</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="about">About IPST</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="contact">Contact Us</button>
+    </nav>
+
+    <main class="tab-content">
+      <section id="home" class="tab-panel active" role="tabpanel">
+        <h1>Home</h1>
+        <p>Welcome to the IPST website. Select a tab above to learn more or reach out.</p>
+      </section>
+
+      <section id="about" class="tab-panel" role="tabpanel">
+        <h1>About IPST</h1>
+        <p>Add your overview, mission, and key details about IPST here.</p>
+      </section>
+
+      <section id="contact" class="tab-panel" role="tabpanel">
+        <h1>Contact Us</h1>
+        <p>Email: info@example.com</p>
+        <p>Phone: +91 00000 00000</p>
+        <p>Address: Your street address, city, and PIN code</p>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const buttons = document.querySelectorAll(".tab-btn");
+    const panels = document.querySelectorAll(".tab-panel");
+
+    buttons.forEach((button) => {
+      button.addEventListener("click", () => {
+        const targetId = button.dataset.tab;
+
+        buttons.forEach((btn) => {
+          btn.classList.remove("active");
+          btn.setAttribute("aria-selected", "false");
+        });
+
+        panels.forEach((panel) => {
+          panel.classList.remove("active");
+        });
+
+        button.classList.add("active");
+        button.setAttribute("aria-selected", "true");
+        document.getElementById(targetId).classList.add("active");
+      });
+    });
+  </script>
+</body>
+</html>
