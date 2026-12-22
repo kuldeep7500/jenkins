@@ -3,59 +3,57 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>IPST Academy</title>
+  <title>Simple Tabbed Website</title>
+  <!-- Links to your separate CSS file -->
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="container">
-    <nav class="tabs" role="tablist" aria-label="Main navigation">
-      <button class="tab-btn active" role="tab" aria-selected="true" data-tab="home">Home</button>
-      <button class="tab-btn" role="tab" aria-selected="false" data-tab="about">About IPST</button>
-      <button class="tab-btn" role="tab" aria-selected="false" data-tab="contact">Contact Us</button>
-    </nav>
 
-    <main class="tab-content">
-      <section id="home" class="tab-panel active" role="tabpanel">
-        <h1>Home</h1>
-        <p>Welcome to the IPST website. Select a tab above to learn more or reach out.</p>
-      </section>
-
-      <section id="about" class="tab-panel" role="tabpanel">
-        <h1>About IPST</h1>
-        <p>Add your overview, mission, and key details about IPST here.</p>
-      </section>
-
-      <section id="contact" class="tab-panel" role="tabpanel">
-        <h1>Contact Us</h1>
-        <p>Email: info@example.com</p>
-        <p>Phone: +91 00000 00000</p>
-        <p>Address: Your street address, city, and PIN code</p>
-      </section>
-    </main>
+  <!-- Navigation Tabs -->
+  <div class="tab-bar">
+    <button class="tab-btn active" onclick="openTab(event, 'Home')">Home</button>
+    <button class="tab-btn" onclick="openTab(event, 'About')">About</button>
+    <button class="tab-btn" onclick="openTab(event, 'Contact')">Contact Us</button>
   </div>
 
+  <!-- Tab Content Sections -->
+  <div id="Home" class="tab-content active">
+    <h1>Welcome to Our Website</h1>
+    <p>This is the Home tab. You can put your main introduction, featured services, or latest updates right here.</p>
+  </div>
+
+  <div id="About" class="tab-content">
+    <h1>About Us</h1>
+    <p>This is the About tab. Share your story, mission, and what makes your team or project unique.</p>
+  </div>
+
+  <div id="Contact" class="tab-content">
+    <h1>Contact Us</h1>
+    <p>Have questions? Reach out to us using the form below.</p>
+    <form class="contact-form">
+      <input type="text" placeholder="Your Name" required>
+      <input type="email" placeholder="Your Email" required>
+      <textarea rows="4" placeholder="Your Message" required></textarea>
+      <button type="submit">Send Message</button>
+    </form>
+  </div>
+
+  <!-- JavaScript to handle tab switching -->
   <script>
-    const buttons = document.querySelectorAll(".tab-btn");
-    const panels = document.querySelectorAll(".tab-panel");
+    function openTab(event, tabName) {
+      // Hide all tab content
+      const contents = document.querySelectorAll('.tab-content');
+      contents.forEach(content => content.classList.remove('active'));
 
-    buttons.forEach((button) => {
-      button.addEventListener("click", () => {
-        const targetId = button.dataset.tab;
+      // Remove active styling from all tab buttons
+      const buttons = document.querySelectorAll('.tab-btn');
+      buttons.forEach(btn => btn.classList.remove('active'));
 
-        buttons.forEach((btn) => {
-          btn.classList.remove("active");
-          btn.setAttribute("aria-selected", "false");
-        });
-
-        panels.forEach((panel) => {
-          panel.classList.remove("active");
-        });
-
-        button.classList.add("active");
-        button.setAttribute("aria-selected", "true");
-        document.getElementById(targetId).classList.add("active");
-      });
-    });
+      // Show the selected tab and highlight its button
+      document.getElementById(tabName).classList.add('active');
+      event.currentTarget.classList.add('active');
+    }
   </script>
+
 </body>
 </html>

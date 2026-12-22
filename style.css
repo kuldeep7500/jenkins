@@ -1,70 +1,103 @@
+/* Basic page styling */
 * {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
+  font-family: Arial, sans-serif;
 }
 
 body {
-  font-family: Arial, sans-serif;
   background-color: #f4f6f8;
-  color: #222;
-  padding: 24px;
+  color: #333;
+  padding: 40px 20px;
 }
 
-.container {
-  max-width: 720px;
+/* Tab bar container */
+.tab-bar {
+  max-width: 700px;
   margin: 0 auto;
-  background-color: #fff;
-  border: 1px solid #d9dfe6;
-  border-radius: 8px;
+  display: flex;
+  background-color: #e0e4e8;
+  border-radius: 8px 8px 0 0;
   overflow: hidden;
 }
 
-.tabs {
-  display: flex;
-  background-color: #e9eef3;
-  border-bottom: 1px solid #d9dfe6;
-}
-
+/* Individual tab buttons */
 .tab-btn {
   flex: 1;
-  padding: 14px 16px;
+  padding: 15px;
   border: none;
   background: transparent;
-  font-size: 16px;
-  font-weight: 600;
-  color: #445;
   cursor: pointer;
+  font-size: 16px;
+  font-weight: bold;
+  color: #555;
+  transition: background 0.3s, color 0.3s;
 }
 
 .tab-btn:hover {
-  background-color: #dde5ed;
+  background-color: #d0d6dc;
 }
 
+/* Highlighted active tab */
 .tab-btn.active {
-  background-color: #fff;
-  color: #0b57d0;
-  border-bottom: 3px solid #0b57d0;
+  background-color: #ffffff;
+  color: #007bff;
+  border-top: 3px solid #007bff;
 }
 
+/* Tab content box */
 .tab-content {
-  padding: 24px;
-}
-
-.tab-panel {
   display: none;
-  line-height: 1.6;
+  max-width: 700px;
+  margin: 0 auto;
+  background-color: #ffffff;
+  padding: 30px;
+  border-radius: 0 0 8px 8px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
 }
 
-.tab-panel.active {
+/* Show only the active tab content */
+.tab-content.active {
   display: block;
 }
 
-.tab-panel h1 {
-  font-size: 24px;
-  margin-bottom: 12px;
+h1 {
+  margin-bottom: 15px;
+  color: #222;
 }
 
-.tab-panel p + p {
-  margin-top: 8px;
+p {
+  line-height: 1.6;
+  margin-bottom: 15px;
+}
+
+/* Contact form styling */
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 15px;
+}
+
+.contact-form input,
+.contact-form textarea {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  font-size: 14px;
+}
+
+.contact-form button {
+  padding: 12px;
+  background-color: #007bff;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.contact-form button:hover {
+  background-color: #0056b3;
 }
